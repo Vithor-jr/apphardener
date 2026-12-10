@@ -1,0 +1,15 @@
+{
+  "name": "apphardener",
+  "private": true,
+  "scripts": {
+    "setup": "npm ci --prefix backend && npm ci --prefix frontend && node scripts/create-env.js",
+    "build": "npm run build --prefix frontend && npm run build --prefix backend",
+    "start": "npm start --prefix backend",
+    "seed": "npm run seed --prefix backend",
+    "test": "npm test --prefix backend",
+    "test:e2e": "npm run test:e2e --prefix backend",
+    "demo-target": "node examples/demo-target.js",
+    "audit": "npm audit --prefix backend && npm audit --prefix frontend"
+  },
+  "engines": { "node": ">=22.9" }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "apphardener-backend",
+  "version": "1.0.0",
+  "description": "API do AppHardener",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/copy-assets.js",
+    "start": "node --env-file-if-exists=../.env dist/src/main.js",
+    "test": "npm run build && node --test dist/test/unit/*.test.js",
+    "test:e2e": "npm run build && node --test --test-concurrency=1 dist/test/e2e/*.test.js",
+    "seed": "npm run build && node --env-file-if-exists=../.env dist/src/seed.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@nestjs/common": "^11.2.12",
+    "@nestjs/core": "^11.2.12",
+    "@nestjs/jwt": "^11.0.2",
+    "@nestjs/platform-express": "^11.2.12",
+    "@nestjs/throttler": "^6.8.0",
+    "argon2": "^0.45.2",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "cookie-parser": "^1.4.7",
+    "helmet": "^8.3.1",
+    "ipaddr.js": "^2.5.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "typescript": "~5.9"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  }
+}

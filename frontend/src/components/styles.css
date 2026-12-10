@@ -1,0 +1,44 @@
+.logotipo {
+	display: inline-flex;
+	align-items: center;
+	gap: 24px;
+	padding: 24px;	
+}
+
+.icone {
+	width: 140px;
+	flex-shrink: 0;
+}
+
+.logo {
+	margin: 0;
+	font-size: 64px;
+	line-height: 1.1;
+	color: var(--text); /* "App" */
+}
+
+.logo span {
+	color: var(--blue); /* "Hardener" */
+}
+
+.slogan {
+	margin: 4px 0 8px;
+	font-size: 24px;
+	color: var(--gray-light);
+}
+
+.descricao {
+	font-size: 16px;
+	color: var(--gray-light);
+}
+
+/* versão usada na barra superior */
+.logotipo.compacto { gap: 10px; padding: 0; }
+.compacto .icone { width: 36px; }
+.compacto .logo { font-size: 22px; }
+
+@media (max-width: 600px) {
+	.logotipo:not(.compacto) { flex-direction: column; text-align: center; }
+	.logotipo:not(.compacto) .logo { font-size: 42px; }
+	.logotipo:not(.compacto) .slogan { font-size: 18px; }
+}
